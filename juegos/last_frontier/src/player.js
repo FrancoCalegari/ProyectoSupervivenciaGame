@@ -7,29 +7,110 @@ export class Player {
     constructor(scene){
 
 
-        this.speed = 0.12;
+        this.speed = 0.15;
+
 
         this.keys = {};
 
 
 
-        this.mesh = new THREE.Mesh(
+        // =========================
+        // PERSONAJE
+        // =========================
+
+
+        this.mesh = new THREE.Group();
+
+
+
+
+
+        // CUERPO
+
+
+        const body = new THREE.Mesh(
+
 
             new THREE.CapsuleGeometry(
+
                 0.35,
+
                 1.1,
+
                 4,
+
                 8
+
             ),
+
 
             new THREE.MeshStandardMaterial({
 
-                color: 0x0066ff
+                color:0x0066ff
 
             })
 
+
         );
 
+
+
+        body.castShadow = true;
+
+
+        this.mesh.add(body);
+
+
+
+
+
+
+
+
+        // CABEZA
+
+
+        const head = new THREE.Mesh(
+
+
+            new THREE.SphereGeometry(
+
+                0.3,
+
+                16,
+
+                16
+
+            ),
+
+
+            new THREE.MeshStandardMaterial({
+
+                color:0xffcc99
+
+            })
+
+
+        );
+
+
+
+        head.position.y = 1;
+
+
+        head.castShadow = true;
+
+
+        this.mesh.add(head);
+
+
+
+
+
+
+
+
+        // POSICIÓN INICIAL
 
 
         this.mesh.position.set(
@@ -44,10 +125,6 @@ export class Player {
 
 
 
-        this.mesh.castShadow = true;
-
-
-
         scene.add(
 
             this.mesh
@@ -59,17 +136,34 @@ export class Player {
 
 
 
+
+
+
+        // =========================
+        // CONTROLES
+        // =========================
+
+
         window.addEventListener(
 
             "keydown",
 
             (e)=>{
 
-                this.keys[e.key.toLowerCase()] = true;
+
+                this.keys[
+
+                    e.key.toLowerCase()
+
+                ] = true;
+
 
             }
 
         );
+
+
+
 
 
 
@@ -81,7 +175,13 @@ export class Player {
 
             (e)=>{
 
-                this.keys[e.key.toLowerCase()] = false;
+
+                this.keys[
+
+                    e.key.toLowerCase()
+
+                ] = false;
+
 
             }
 
@@ -97,37 +197,60 @@ export class Player {
 
 
 
+
+
     update(camera){
 
 
 
+
+
+        // =========================
+        // MOVIMIENTO
+        // =========================
+
+
         if(this.keys["w"]){
+
 
             this.mesh.position.z -= this.speed;
 
+
         }
+
+
 
 
 
         if(this.keys["s"]){
 
+
             this.mesh.position.z += this.speed;
 
+
         }
+
+
 
 
 
         if(this.keys["a"]){
 
+
             this.mesh.position.x -= this.speed;
 
+
         }
+
+
 
 
 
         if(this.keys["d"]){
 
+
             this.mesh.position.x += this.speed;
+
 
         }
 
@@ -136,10 +259,31 @@ export class Player {
 
 
 
-        camera.position.x = this.mesh.position.x;
 
 
-        camera.position.z = this.mesh.position.z + 5;
+        // =========================
+        // CÁMARA TERCERA PERSONA
+        // =========================
+
+
+        camera.position.x =
+
+            this.mesh.position.x;
+
+
+
+        camera.position.y =
+
+            this.mesh.position.y + 3;
+
+
+
+        camera.position.z =
+
+            this.mesh.position.z + 6;
+
+
+
 
 
         camera.lookAt(
@@ -147,6 +291,7 @@ export class Player {
             this.mesh.position
 
         );
+
 
 
     }

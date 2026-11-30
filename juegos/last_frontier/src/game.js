@@ -17,13 +17,19 @@ export class Game {
 
 
 
+
+
     start(){
+
 
         this.createWorld();
 
         this.loop();
 
+
     }
+
+
 
 
 
@@ -35,6 +41,8 @@ export class Game {
 
 
         const scene = this.engine.scene;
+
+
 
 
 
@@ -102,6 +110,7 @@ export class Game {
 
         const ground = new THREE.Mesh(
 
+
             new THREE.PlaneGeometry(
 
                 100,
@@ -114,11 +123,13 @@ export class Game {
 
             ),
 
+
             new THREE.MeshStandardMaterial({
 
                 color:0x4b5320
 
             })
+
 
         );
 
@@ -141,14 +152,16 @@ export class Game {
 
 
         // =========================
-        // ÁRBOLES
+        // CREAR ÁRBOLES
         // =========================
 
 
         const createTree = (x,z)=>{
 
 
+
             const trunk = new THREE.Mesh(
+
 
                 new THREE.CylinderGeometry(
 
@@ -160,13 +173,16 @@ export class Game {
 
                 ),
 
+
                 new THREE.MeshStandardMaterial({
 
                     color:0x5b3a1a
 
                 })
 
+
             );
+
 
 
             trunk.position.set(
@@ -193,6 +209,7 @@ export class Game {
 
             const leaves = new THREE.Mesh(
 
+
                 new THREE.SphereGeometry(
 
                     1.2,
@@ -203,11 +220,13 @@ export class Game {
 
                 ),
 
+
                 new THREE.MeshStandardMaterial({
 
                     color:0x228b22
 
                 })
+
 
             );
 
@@ -224,10 +243,12 @@ export class Game {
             );
 
 
+
             leaves.castShadow = true;
 
 
             scene.add(leaves);
+
 
 
         };
@@ -238,13 +259,26 @@ export class Game {
 
 
 
+
+
+        // BOSQUE INICIAL
+
+
         createTree(-5,-5);
+
         createTree(0,-8);
+
         createTree(5,-6);
+
         createTree(-8,4);
+
         createTree(7,5);
+
         createTree(-12,-2);
+
         createTree(10,-10);
+
+        createTree(-15,8);
 
 
 
@@ -255,14 +289,16 @@ export class Game {
 
 
         // =========================
-        // ROCAS
+        // CREAR ROCAS
         // =========================
 
 
         const createRock = (x,z)=>{
 
 
+
             const rock = new THREE.Mesh(
+
 
                 new THREE.DodecahedronGeometry(
 
@@ -270,11 +306,13 @@ export class Game {
 
                 ),
 
+
                 new THREE.MeshStandardMaterial({
 
                     color:0x777777
 
                 })
+
 
             );
 
@@ -291,10 +329,12 @@ export class Game {
             );
 
 
+
             rock.castShadow = true;
 
 
             scene.add(rock);
+
 
 
         };
@@ -304,10 +344,16 @@ export class Game {
 
 
 
+
+
         createRock(-3,2);
+
         createRock(4,3);
+
         createRock(1,-4);
+
         createRock(8,-2);
+
         createRock(-9,7);
 
 
@@ -319,62 +365,12 @@ export class Game {
 
 
         // =========================
-        // MARCADOR INICIAL
-        // =========================
-
-
-        const marker = new THREE.Mesh(
-
-            new THREE.BoxGeometry(
-
-                1,
-
-                1,
-
-                1
-
-            ),
-
-            new THREE.MeshStandardMaterial({
-
-                color:0xff0000
-
-            })
-
-        );
-
-
-
-        marker.position.set(
-
-            0,
-
-            0.5,
-
-            0
-
-        );
-
-
-        marker.castShadow = true;
-
-
-        scene.add(marker);
-
-
-
-
-
-
-
-
-
-        // =========================
-        // JUGADOR
+        // CREAR JUGADOR
         // =========================
 
 
         this.player = new Player(scene);
+
 
 
         console.log(
@@ -392,7 +388,7 @@ export class Game {
 
         console.log(
 
-            "🌎 Last Frontier BUILD 0.0.0.3"
+            "🌎 Last Frontier BUILD 0.0.0.4"
 
         );
 
@@ -427,9 +423,10 @@ export class Game {
 
         console.log(
 
-            "📷 Cámara funcionando"
+            "📷 Cámara tercera persona funcionando"
 
         );
+
 
 
     }
@@ -445,6 +442,7 @@ export class Game {
     loop(){
 
 
+
         requestAnimationFrame(
 
             ()=>this.loop()
@@ -454,7 +452,10 @@ export class Game {
 
 
 
+
+
         if(this.player){
+
 
 
             this.player.update(
@@ -464,7 +465,9 @@ export class Game {
             );
 
 
+
         }
+
 
 
 
@@ -473,7 +476,9 @@ export class Game {
         this.engine.render();
 
 
+
     }
+
 
 
 }
