@@ -1,148 +1,278 @@
-# 🧟 SupervivenciaGame
-# Sistema Principal del Mundo
-# FASE 2 - Mundo Jugable
-# Versión v0.2.0
+# ============================================================
+# 🧟 SUPERVIVENCIA GAME
+# 🌎 WORLD SYSTEM
+# Build 0.4.9.6
+# ============================================================
 
 
-from location import Localizacion, Mapa
+from scripts.location import Localizacion
+from scripts.event import Evento
+from scripts.weather import Weather
+from scripts.time import Tiempo
 
 
 
 class Mundo:
 
 
-    def __init__(
-        self,
-        nombre
-    ):
+    def __init__(self):
 
-        self.nombre = nombre
+        # zonas y estructuras
 
-        self.mapa = Mapa(
-            nombre
-        )
+        self.zonas = []
+        self.edificios = []
 
-        self.dia = 1
-        self.hora = 8
-        self.clima = "Despejado"
+
+        # entidades
+
+        self.zombies = []
+        self.npcs = []
 
         self.jugador = None
 
-        self.zombies = []
+
+        # eventos
+
+        self.eventos = []
 
 
+        # sistemas
+
+        self.clima = Weather()
+
+        self.tiempo = Tiempo()
+
+
+
+    # ========================================================
+    # CREAR MUNDO
+    # ========================================================
 
     def iniciar_mundo(self):
 
-        print("=" * 50)
-        print(
-            f"🌎 Iniciando mundo: {self.nombre}"
-        )
-        print("=" * 50)
 
+        print()
+
+        print("=" * 60)
+        print("🌎 INICIANDO MUNDO")
+        print("=" * 60)
+
+
+
+        self.crear_edificios()
 
         self.crear_zonas()
 
+        self.crear_conexiones()
 
-        print(
-            "✅ Mundo creado correctamente"
-        )
+        self.crear_eventos()
 
 
+
+        print()
+
+        print("🌦️ Sistema climático iniciado")
+
+        print("⏰ Sistema de tiempo iniciado")
+
+        print("✅ Mundo creado correctamente")
+
+
+
+    # ========================================================
+    # EDIFICIOS
+    # ========================================================
+
+    def crear_edificios(self):
+
+
+        edificios = [
+
+            "Casa abandonada",
+
+            "Hospital",
+
+            "Cabaña abandonada",
+
+            "Fábrica",
+
+            "Estación de servicio",
+
+            "Búnker militar"
+
+        ]
+
+
+
+        for nombre in edificios:
+
+
+            edificio = Localizacion(nombre)
+
+
+            self.edificios.append(edificio)
+
+
+            print(
+                f"🏠 Edificio agregado: {nombre}"
+            )
+
+
+
+    # ========================================================
+    # ZONAS
+    # ========================================================
 
     def crear_zonas(self):
 
 
-        casa = Localizacion(
+        datos = [
 
-            "Casa abandonada",
+            (
+                "Barrio Residencial",
+                "Zona Urbana",
+                "Medio"
+            ),
 
-            "Edificio",
+            (
+                "Hospital Abandonado",
+                "Zona Médica",
+                "Alto"
+            ),
 
-            "Una casa vieja con recursos y peligros."
+            (
+                "Bosque",
+                "Zona Natural",
+                "Bajo"
+            ),
+
+            (
+                "Zona Industrial",
+                "Industrial",
+                "Alto"
+            ),
+
+            (
+                "Gasolinera",
+                "Comercial",
+                "Medio"
+            ),
+
+            (
+                "Base Militar",
+                "Militar",
+                "Extremo"
+            )
+
+        ]
+
+
+
+        for nombre,tipo,peligro in datos:
+
+
+            zona = Localizacion(nombre)
+
+
+            zona.tipo = tipo
+
+            zona.peligro = peligro
+
+
+            self.zonas.append(zona)
+
+
+
+            print(
+                f"🗺️ Zona agregada: {nombre}"
+            )
+
+
+
+    # ========================================================
+    # CONEXIONES
+    # ========================================================
+
+    def crear_conexiones(self):
+
+
+        conexiones = [
+
+            (0,1),
+
+            (0,2),
+
+            (1,3),
+
+            (2,4),
+
+            (3,5),
+
+            (4,5)
+
+        ]
+
+
+
+        for a,b in conexiones:
+
+
+            print(
+                f"🔗 {self.zonas[a].nombre} conectado con {self.zonas[b].nombre}"
+            )
+
+
+
+        print(
+            "🔗 Conexiones del mundo creadas"
+        )
+
+
+
+    # ========================================================
+    # EVENTOS
+    # ========================================================
+
+    def crear_eventos(self):
+
+
+        evento = Evento(
+
+            "Casa abandonada abierta",
+
+            "Básico",
+
+            1,
+
+            5,
+
+            1
 
         )
 
 
-        casa.agregar_recurso(
-            "Tela"
-        )
+        self.eventos.append(evento)
 
-        casa.agregar_recurso(
-            "Comida"
-        )
 
-        casa.agregar_edificio(
-            "Casa pequeña"
+
+        print(
+            "📢 Evento agregado: Casa abandonada abierta"
         )
 
 
 
-        bosque = Localizacion(
+    # ========================================================
+    # JUGADOR
+    # ========================================================
 
-            "Bosque",
+    def colocar_jugador(self,jugador):
 
-            "Zona natural",
-
-            "Zona con árboles y materiales."
-
-        )
-
-
-        bosque.agregar_recurso(
-            "Madera"
-        )
-
-        bosque.agregar_recurso(
-            "Piedra"
-        )
-
-
-
-        ciudad = Localizacion(
-
-            "Ciudad abandonada",
-
-            "Zona urbana",
-
-            "Calles peligrosas llenas de edificios."
-
-        )
-
-
-        ciudad.agregar_recurso(
-            "Metal"
-        )
-
-
-        ciudad.agregar_edificio(
-            "Edificio comercial"
-        )
-
-
-
-        self.mapa.agregar_zona(
-            casa
-        )
-
-
-        self.mapa.agregar_zona(
-            bosque
-        )
-
-
-        self.mapa.agregar_zona(
-            ciudad
-        )
-
-
-
-    def colocar_jugador(
-        self,
-        jugador
-    ):
 
         self.jugador = jugador
+
+
+        jugador.zona_actual = "Inicio"
+
 
 
         print(
@@ -151,14 +281,15 @@ class Mundo:
 
 
 
-    def agregar_zombie(
-        self,
-        zombie
-    ):
+    # ========================================================
+    # ZOMBIES
+    # ========================================================
 
-        self.zombies.append(
-            zombie
-        )
+    def agregar_zombie(self,zombie):
+
+
+        self.zombies.append(zombie)
+
 
 
         print(
@@ -167,85 +298,55 @@ class Mundo:
 
 
 
-    def entrar_zona(
-        self,
-        nombre
-    ):
+    # ========================================================
+    # ACTUALIZAR MUNDO
+    # ========================================================
+
+    def actualizar(self):
 
 
-        zona = self.mapa.buscar_zona(
-            nombre
+        print()
+
+        print(
+            "🌎 Actualizando mundo..."
         )
 
 
-        if zona:
+        # avanzar tiempo
 
-            zona.entrar()
-
-        else:
-
-            print(
-                "❌ Zona no encontrada"
-            )
+        self.tiempo.actualizar()
 
 
 
-    def cambiar_hora(
-        self
-    ):
+        # actualizar clima
 
-        self.hora += 1
+        self.clima.actualizar(
+            self.tiempo
+        )
 
-
-        if self.hora >= 24:
-
-            self.hora = 0
-
-            self.dia += 1
-
-
-            print(
-                f"🌅 Día nuevo: {self.dia}"
-            )
-
-
-
-    def cambiar_clima(
-        self,
-        clima
-    ):
-
-        self.clima = clima
 
 
         print(
-            f"🌦️ Clima cambiado: {clima}"
+            "✅ Mundo actualizado"
         )
 
 
 
-    def mostrar_estado(
-        self
-    ):
+    # ========================================================
+    # ESTADO DEL MUNDO
+    # ========================================================
+
+    def mostrar_estado(self):
 
 
-        print("=" * 50)
+        print()
 
-        print(
-            f"🌎 Mundo: {self.nombre}"
-        )
+        print("="*50)
 
-        print(
-            f"📅 Día: {self.dia}"
-        )
 
-        print(
-            f"🕒 Hora: {self.hora}:00"
-        )
 
-        print(
-            f"🌤️ Clima: {self.clima}"
-        )
+        self.tiempo.mostrar()
+
 
 
         print(
@@ -253,14 +354,58 @@ class Mundo:
         )
 
 
-        if self.jugador:
+        print(
+            f"👥 NPC: {len(self.npcs)}"
+        )
 
-            print(
-                f"🧍 Jugador: {self.jugador.nombre}"
-            )
 
 
         print()
 
+        print("="*50)
 
-        self.mapa.mostrar_mapa()
+        print("🌦️ SISTEMA CLIMÁTICO")
+
+        print("="*50)
+
+
+
+        self.clima.mostrar()
+
+
+
+        if self.eventos:
+
+
+            print()
+
+            print("📢 EVENTOS ACTIVOS")
+
+
+
+            for evento in self.eventos:
+
+                evento.mostrar()
+
+
+
+        print()
+
+        print("="*60)
+
+        print("🗺️ MAPA: Mundo Postapocalíptico")
+
+        print("="*60)
+
+
+
+        for zona in self.zonas:
+
+
+            print(
+                f"❓ {zona.nombre} | {zona.tipo} | Peligro: {zona.peligro}"
+            )
+
+
+
+        print("="*60)

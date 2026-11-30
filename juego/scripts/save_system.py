@@ -1,11 +1,12 @@
 # 🧟 SupervivenciaGame
-# Sistema de Guardado de Partidas
-# FASE 2 - Mundo Jugable
-# Versión v0.2.0
+# Sistema de Guardado Avanzado
+# BUILD 0.4.0
+# Versión v0.4.0
 
 
 import json
 import os
+import datetime
 
 
 
@@ -16,6 +17,7 @@ class SistemaGuardado:
         self,
         carpeta="saves"
     ):
+
 
         self.carpeta = carpeta
 
@@ -30,9 +32,11 @@ class SistemaGuardado:
 
 
 
-    # -------------------------
-    # Crear datos de guardado
-    # -------------------------
+
+
+    # =========================
+    # Crear datos completos
+    # =========================
 
 
     def crear_datos(
@@ -45,42 +49,115 @@ class SistemaGuardado:
         datos = {
 
 
+            "version_guardado": "v0.4.0",
+
+
+
+            "fecha_guardado":
+                str(datetime.datetime.now()),
+
+
+
             "jugador": {
 
-                "nombre": jugador.nombre,
 
-                "vida": jugador.vida,
+                "nombre":
+                    jugador.nombre,
 
-                "energia": jugador.energia,
 
-                "hambre": jugador.hambre,
+                "vida":
+                    jugador.vida,
 
-                "sed": jugador.sed,
 
-                "nivel": jugador.nivel,
+                "energia":
+                    jugador.energia,
 
-                "experiencia": jugador.experiencia,
 
-                "posicion": jugador.posicion,
+                "hambre":
+                    jugador.hambre,
 
-                "zona_actual": jugador.zona_actual
+
+                "sed":
+                    jugador.sed,
+
+
+                "nivel":
+                    jugador.nivel,
+
+
+                "experiencia":
+                    jugador.experiencia,
+
+
+                "posicion":
+                    jugador.posicion,
+
+
+                "zona_actual":
+                    jugador.zona_actual,
+
+
+
+                "inventario":
+
+                    jugador.inventario.to_dict()
 
             },
 
 
+
+
+
             "mundo": {
 
-                "nombre": mundo.nombre,
 
-                "dia": mundo.dia,
+                "nombre":
+                    mundo.nombre,
 
-                "hora": mundo.hora,
 
-                "clima": mundo.clima,
+                "dia":
+                    mundo.dia,
 
-                "zombies": len(mundo.zombies)
+
+                "hora":
+                    mundo.hora,
+
+
+                "clima":
+                    mundo.clima,
+
+
+                "zombies":
+                    len(mundo.zombies)
+
+            },
+
+
+
+
+
+            "estadisticas": {
+
+
+                "tiempo_jugado":
+
+                    "0 horas",
+
+
+                "enemigos_derrotados":
+
+                    0,
+
+
+                "objetos_encontrados":
+
+                    0
 
             }
+
+
+
+
 
         }
 
@@ -89,9 +166,12 @@ class SistemaGuardado:
 
 
 
-    # -------------------------
+
+
+
+    # =========================
     # Guardar partida
-    # -------------------------
+    # =========================
 
 
     def guardar(
@@ -108,6 +188,7 @@ class SistemaGuardado:
         )
 
 
+
         archivo = os.path.join(
 
             self.carpeta,
@@ -117,11 +198,17 @@ class SistemaGuardado:
         )
 
 
+
         with open(
+
             archivo,
+
             "w",
+
             encoding="utf-8"
+
         ) as archivo_json:
+
 
 
             json.dump(
@@ -137,15 +224,18 @@ class SistemaGuardado:
             )
 
 
+
         print(
-            f"💾 Partida guardada en slot {slot}"
+            f"💾 Partida guardada Slot {slot}"
         )
 
 
 
-    # -------------------------
+
+
+    # =========================
     # Cargar partida
-    # -------------------------
+    # =========================
 
 
     def cargar(
@@ -163,15 +253,20 @@ class SistemaGuardado:
         )
 
 
+
         if not os.path.exists(
             archivo
         ):
+
 
             print(
                 "❌ No existe esa partida"
             )
 
+
             return None
+
+
 
 
 
@@ -186,23 +281,29 @@ class SistemaGuardado:
         ) as archivo_json:
 
 
+
             datos = json.load(
                 archivo_json
             )
 
 
+
         print(
-            f"📂 Partida cargada desde slot {slot}"
+            f"📂 Slot {slot} cargado"
         )
+
 
 
         return datos
 
 
 
-    # -------------------------
+
+
+
+    # =========================
     # Mostrar slots
-    # -------------------------
+    # =========================
 
 
     def mostrar_slots(
@@ -210,17 +311,19 @@ class SistemaGuardado:
     ):
 
 
-        print("=" * 50)
+
+        print("=" * 60)
 
         print(
-            "💾 PARTIDAS GUARDADAS"
+            "💾 SISTEMA DE PARTIDAS"
         )
 
-        print("=" * 50)
+        print("=" * 60)
 
 
 
-        encontrados = False
+        encontrado = False
+
 
 
         for archivo in os.listdir(
@@ -228,12 +331,15 @@ class SistemaGuardado:
         ):
 
 
+
             if archivo.endswith(
                 ".json"
             ):
 
 
-                encontrados = True
+
+                encontrado = True
+
 
 
                 ruta = os.path.join(
@@ -243,6 +349,7 @@ class SistemaGuardado:
                     archivo
 
                 )
+
 
 
                 with open(
@@ -256,25 +363,46 @@ class SistemaGuardado:
                 ) as f:
 
 
+
                     datos = json.load(
                         f
                     )
 
 
-                jugador = datos["jugador"]["nombre"]
 
-                dia = datos["mundo"]["dia"]
+                print()
 
 
                 print(
-                    f"📁 {archivo} | "
-                    f"Jugador: {jugador} | "
-                    f"Día: {dia}"
+                    f"📁 {archivo}"
+                )
+
+
+                print(
+                    f"🧍 Jugador: {datos['jugador']['nombre']}"
+                )
+
+
+                print(
+                    f"📅 Día: {datos['mundo']['dia']}"
+                )
+
+
+                print(
+                    f"🌦️ Clima: {datos['mundo']['clima']}"
+                )
+
+
+                print(
+                    f"🕒 Guardado: {datos['fecha_guardado']}"
                 )
 
 
 
-        if not encontrados:
+
+
+        if not encontrado:
+
 
             print(
                 "No hay partidas guardadas"
@@ -282,9 +410,12 @@ class SistemaGuardado:
 
 
 
-    # -------------------------
-    # Eliminar partida
-    # -------------------------
+
+
+
+    # =========================
+    # Eliminar slot
+    # =========================
 
 
     def eliminar(
@@ -302,9 +433,11 @@ class SistemaGuardado:
         )
 
 
+
         if os.path.exists(
             archivo
         ):
+
 
 
             os.remove(
@@ -312,13 +445,16 @@ class SistemaGuardado:
             )
 
 
+
             print(
                 f"🗑️ Slot {slot} eliminado"
             )
 
 
+
         else:
 
+
             print(
-                "❌ No existe ese slot"
+                "❌ Slot inexistente"
             )

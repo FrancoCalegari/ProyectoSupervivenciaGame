@@ -1,7 +1,6 @@
 # 🧟 SupervivenciaGame
-# Sistema de Localizaciones del Mundo
-# FASE 2 - Mundo Jugable
-# Versión v0.2.0
+# Sistema de localizaciones del mundo
+# Build 0.4.9.5.1
 
 
 class Localizacion:
@@ -10,50 +9,38 @@ class Localizacion:
     def __init__(
         self,
         nombre,
-        tipo,
-        descripcion
+        tipo="Desconocido",
+        peligro="Bajo"
     ):
+
 
         self.nombre = nombre
 
-        # Tipo de zona:
-        # Casa, Bosque, Ciudad, etc.
         self.tipo = tipo
 
-        self.descripcion = descripcion
+        self.peligro = peligro
 
-
-        # Objetos dentro de la zona
 
         self.recursos = []
 
-        self.zombies = []
-
         self.edificios = []
 
-        self.visitada = False
+        self.eventos = []
+
+
+        self.explorada = False
+
+
+        self.conectada = []
 
 
 
-    def entrar(self):
-
-        self.visitada = True
 
 
-        print("=" * 50)
-        print(f"📍 Entrando a: {self.nombre}")
-        print("=" * 50)
 
-
-        print(
-            f"🌎 Tipo: {self.tipo}"
-        )
-
-
-        print(
-            f"📝 {self.descripcion}"
-        )
-
+    # =====================================
+    # RECURSOS
+    # =====================================
 
 
     def agregar_recurso(
@@ -61,31 +48,20 @@ class Localizacion:
         recurso
     ):
 
+
         self.recursos.append(
             recurso
         )
 
 
-        print(
-            f"🌲 Recurso agregado: {recurso}"
-        )
 
 
 
-    def agregar_zombie(
-        self,
-        zombie
-    ):
-
-        self.zombies.append(
-            zombie
-        )
 
 
-        print(
-            f"🧟 Zombie agregado a {self.nombre}"
-        )
-
+    # =====================================
+    # EDIFICIOS
+    # =====================================
 
 
     def agregar_edificio(
@@ -93,159 +69,131 @@ class Localizacion:
         edificio
     ):
 
+
         self.edificios.append(
             edificio
         )
 
 
-        print(
-            f"🏠 Edificio agregado: {edificio}"
-        )
 
 
 
-    def mostrar_estado(
-        self
-    ):
-
-        print("\n" + "=" * 50)
-
-        print(
-            f"📍 ZONA: {self.nombre}"
-        )
-
-        print(
-            f"Tipo: {self.tipo}"
-        )
 
 
-        print(
-            f"Visitada: {self.visitada}"
-        )
+    # =====================================
+    # EVENTOS
+    # =====================================
 
 
-        print("\n🌲 Recursos:")
-
-        if len(self.recursos) == 0:
-
-            print(
-                "Ninguno"
-            )
-
-        else:
-
-            for recurso in self.recursos:
-
-                print(
-                    f"- {recurso}"
-                )
-
-
-
-        print("\n🧟 Zombies:")
-
-        if len(self.zombies) == 0:
-
-            print(
-                "Ninguno"
-            )
-
-        else:
-
-            for zombie in self.zombies:
-
-                print(
-                    f"- {zombie}"
-                )
-
-
-
-        print("\n🏠 Edificios:")
-
-        if len(self.edificios) == 0:
-
-            print(
-                "Ninguno"
-            )
-
-        else:
-
-            for edificio in self.edificios:
-
-                print(
-                    f"- {edificio}"
-                )
-
-
-
-        print("=" * 50)
-
-
-
-class Mapa:
-
-
-    def __init__(
+    def agregar_evento(
         self,
-        nombre
+        evento
     ):
 
-        self.nombre = nombre
 
-        self.localizaciones = []
+        self.eventos.append(
+            evento
+        )
 
 
 
-    def agregar_zona(
+
+
+
+
+
+    # =====================================
+    # CONEXIONES
+    # =====================================
+
+
+    def conectar(
         self,
         zona
     ):
 
-        self.localizaciones.append(
-            zona
-        )
 
+        if zona not in self.conectada:
 
-        print(
-            f"🗺️ Zona agregada: {zona.nombre}"
-        )
-
-
-
-    def buscar_zona(
-        self,
-        nombre
-    ):
-
-
-        for zona in self.localizaciones:
-
-
-            if zona.nombre == nombre:
-
-                return zona
-
-
-
-        return None
-
-
-
-    def mostrar_mapa(
-        self
-    ):
-
-        print("=" * 50)
-
-        print(
-            f"🗺️ MAPA: {self.nombre}"
-        )
-
-        print("=" * 50)
-
-
-        for zona in self.localizaciones:
-
-            print(
-                f"📍 {zona.nombre} - {zona.tipo}"
+            self.conectada.append(
+                zona
             )
+
+
+
+
+
+
+
+    # =====================================
+    # EXPLORAR
+    # =====================================
+
+
+    def explorar(self):
+
+
+        self.explorada = True
+
+
+        return (
+
+            f"Zona explorada: {self.nombre}"
+
+        )
+
+
+
+
+
+
+
+
+    # =====================================
+    # INFORMACIÓN
+    # =====================================
+
+
+    def mostrar(self):
+
+
+        print()
+
+        print("=" * 50)
+
+        print(
+            f"🗺️ Zona: {self.nombre}"
+        )
+
+
+        print(
+            f"🏷️ Tipo: {self.tipo}"
+        )
+
+
+        print(
+            f"⚠️ Peligro: {self.peligro}"
+        )
+
+
+        print(
+            f"🔍 Explorada: {self.explorada}"
+        )
+
+
+        print(
+            f"🌲 Recursos: {len(self.recursos)}"
+        )
+
+
+        print(
+            f"🏠 Edificios: {len(self.edificios)}"
+        )
+
+
+        print(
+            f"📢 Eventos: {len(self.eventos)}"
+        )
+
+
+        print("=" * 50)

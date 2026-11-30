@@ -1,118 +1,255 @@
 # 🧟 SupervivenciaGame
-# Sistema de Armas
-# Versión: v0.1.1
+# Sistema de Armas Mejorado
+# BUILD SISTEMA DE ARMAS
+# Versión: v0.2.0
 
 
 class Arma:
+
 
     def __init__(
         self,
         nombre,
         tipo,
         daño,
-        capacidad_cargador
+        peso,
+        rareza="Común",
+        durabilidad=100,
+        municion=0,
+        capacidad=0
     ):
 
-        # Información del arma
+
+        # Información básica
+
         self.nombre = nombre
+
         self.tipo = tipo
 
-        # Estadísticas
+        # Ej:
+        # Pistola
+        # Rifle
+        # Cuchillo
+        # Hacha
+
         self.daño = daño
-        self.capacidad_cargador = capacidad_cargador
-        self.municion_actual = capacidad_cargador
+
+        self.peso = peso
+
+        self.rareza = rareza
+
+
 
         # Estado
-        self.durabilidad = 100
-        self.estado = "Operativa"
+
+        self.durabilidad = durabilidad
 
 
-    def mostrar_estado(self):
 
-        print("=" * 40)
-        print("🔫 ESTADO DEL ARMA")
-        print("=" * 40)
+        # Munición
 
-        print(f"Nombre: {self.nombre}")
-        print(f"Tipo: {self.tipo}")
-        print(f"Daño: {self.daño}")
+        self.municion = municion
+
+        self.capacidad = capacidad
+
+
+
+        # Estado del arma
+
+        self.equipada = False
+
+
+
+
+
+    # =========================
+    # Equipar arma
+    # =========================
+
+
+    def equipar(
+        self
+    ):
+
+        self.equipada = True
+
 
         print(
-            f"Munición: {self.municion_actual}/"
-            f"{self.capacidad_cargador}"
+            f"🔫 {self.nombre} equipada"
         )
+
+
+
+
+
+    # =========================
+    # Desequipar arma
+    # =========================
+
+
+    def desequipar(
+        self
+    ):
+
+        self.equipada = False
+
 
         print(
-            f"Durabilidad: {self.durabilidad}%"
-        )
-
-        print(
-            f"Estado: {self.estado}"
+            f"📦 {self.nombre guardada"
         )
 
 
-    def disparar(self, objetivo):
-
-        if self.estado != "Operativa":
-
-            print(
-                "❌ El arma no funciona"
-            )
-
-            return
 
 
-        if self.municion_actual <= 0:
 
-            print(
-                "🔴 Sin munición, necesita recarga"
-            )
-
-            return
+    # =========================
+    # Atacar
+    # =========================
 
 
-        self.municion_actual -= 1
-
-        print(
-            f"💥 {self.nombre} disparó"
-        )
-
-        objetivo.recibir_daño(
-            self.daño
-        )
-
-        self.reducir_durabilidad(1)
-
-
-    def recargar(self):
-
-        self.municion_actual = (
-            self.capacidad_cargador
-        )
-
-        print(
-            f"🔄 {self.nombre} recargada"
-        )
-
-
-    def reducir_durabilidad(self, cantidad):
-
-        self.durabilidad -= cantidad
+    def usar(
+        self
+    ):
 
 
         if self.durabilidad <= 0:
 
-            self.durabilidad = 0
-            self.estado = "Rota"
 
             print(
-                "⚠️ El arma se rompió"
+                "❌ El arma está rota"
             )
 
 
-    def reparar(self, cantidad):
+            return 0
+
+
+
+
+        # Armas con munición
+
+        if self.capacidad > 0:
+
+
+            if self.municion <= 0:
+
+
+                print(
+                    "❌ Sin munición"
+                )
+
+
+                return 0
+
+
+
+            self.municion -= 1
+
+
+
+            print(
+                f"💥 Disparo realizado con {self.nombre}"
+            )
+
+
+
+        else:
+
+
+            print(
+                f"⚔️ Ataque con {self.nombre}"
+            )
+
+
+
+        self.desgastar(
+            1
+        )
+
+
+        return self.daño
+
+
+
+
+
+    # =========================
+    # Recargar
+    # =========================
+
+
+    def recargar(
+        self,
+        cantidad
+    ):
+
+
+        if self.capacidad <= 0:
+
+
+            print(
+                "❌ Esta arma no usa munición"
+            )
+
+
+            return
+
+
+
+        self.municion += cantidad
+
+
+
+        if self.municion > self.capacidad:
+
+
+            self.municion = self.capacidad
+
+
+
+        print(
+            f"🔋 {self.nombre} munición: {self.municion}/{self.capacidad}"
+        )
+
+
+
+
+
+    # =========================
+    # Desgaste
+    # =========================
+
+
+    def desgastar(
+        self,
+        cantidad
+    ):
+
+
+        self.durabilidad -= cantidad
+
+
+
+        if self.durabilidad < 0:
+
+            self.durabilidad = 0
+
+
+
+
+
+    # =========================
+    # Reparar
+    # =========================
+
+
+    def reparar(
+        self,
+        cantidad=100
+    ):
+
 
         self.durabilidad += cantidad
+
 
 
         if self.durabilidad > 100:
@@ -120,66 +257,149 @@ class Arma:
             self.durabilidad = 100
 
 
-        if self.durabilidad > 0:
 
-            self.estado = "Operativa"
+        print(
+            f"🔧 {self.nombre} reparada"
+        )
+
+
+
+
+
+    # =========================
+    # Mejoras futuras
+    # =========================
+
+
+    def modificar(
+        self,
+        mejora
+    ):
 
 
         print(
-            "🔧 Arma reparada"
+            f"⚙️ Modificación aplicada: {mejora}"
         )
 
 
 
-# Armas especiales
 
 
-class Pistola(Arma):
+    # =========================
+    # Mostrar información
+    # =========================
 
-    def __init__(self):
 
-        super().__init__(
-            "Pistola M9",
-            "Pistola",
-            25,
-            15
+    def mostrar(
+        self
+    ):
+
+
+        print("=" * 50)
+
+        print(
+            f"🔫 Arma: {self.nombre}"
         )
 
 
-
-class Rifle(Arma):
-
-    def __init__(self):
-
-        super().__init__(
-            "Rifle de Asalto",
-            "Rifle",
-            45,
-            30
+        print(
+            f"Tipo: {self.tipo}"
         )
 
 
-
-class Escopeta(Arma):
-
-    def __init__(self):
-
-        super().__init__(
-            "Escopeta Táctica",
-            "Escopeta",
-            80,
-            8
+        print(
+            f"Daño: {self.daño}"
         )
 
 
+        print(
+            f"Peso: {self.peso} kg"
+        )
 
-class Francotirador(Arma):
 
-    def __init__(self):
+        print(
+            f"Rareza: {self.rareza}"
+        )
 
-        super().__init__(
-            "Rifle Francotirador",
-            "Precisión",
-            120,
-            5
+
+        print(
+            f"Durabilidad: {self.durabilidad}%"
+        )
+
+
+        if self.capacidad > 0:
+
+
+            print(
+                f"Munición: {self.municion}/{self.capacidad}"
+            )
+
+
+        print("=" * 50)
+
+
+
+
+
+    # =========================
+    # Guardado
+    # =========================
+
+
+    def to_dict(
+        self
+    ):
+
+
+        return {
+
+
+            "nombre": self.nombre,
+
+            "tipo": self.tipo,
+
+            "daño": self.daño,
+
+            "peso": self.peso,
+
+            "rareza": self.rareza,
+
+            "durabilidad": self.durabilidad,
+
+            "municion": self.municion,
+
+            "capacidad": self.capacidad
+
+
+        }
+
+
+
+
+
+    @classmethod
+    def from_dict(
+        cls,
+        datos
+    ):
+
+
+        return cls(
+
+            datos["nombre"],
+
+            datos["tipo"],
+
+            datos["daño"],
+
+            datos["peso"],
+
+            datos["rareza"],
+
+            datos["durabilidad"],
+
+            datos["municion"],
+
+            datos["capacidad"]
+
         )
