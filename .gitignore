@@ -1,35 +1,55 @@
+# ===============================
+# PROJECT INFINITY
+# Git Ignore
+# ===============================
+
+
+# Node.js
 node_modules/
-.DS_Store
-*.log
-package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 
-# ==========================================
-# STREAMBOX
-# Archivos fuera de ProyectoSupervivenciaGame
-# ==========================================
-
-historial.py
-pago.py
-pago.py.save
-payment_center.py
-smart_cart.py
-catalogo.py
-menu.py
+# Vite / Builds
+dist/
+build/
+.vite/
 
 
-# ==========================================
-# PYTHON
-# ==========================================
-
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
 
-# ==========================================
-# BACKUPS Y TEMPORALES
-# ==========================================
+# Editores
+.vscode/
+.idea/
 
-*.save
-*.bak
+
+# Temporales
 *.tmp
+*.temp
+*.log
+
+
+# Copias de seguridad locales
+*_backup_*
+*_backup
+*.save
+
+
+# Archivos accidentales
+fabricioRama
+
+
+# Guardados locales
+saves/
+*.local
+
+
+# Sistema
+.DS_Store
+Thumbs.db
