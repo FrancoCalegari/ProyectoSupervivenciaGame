@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
 
 
 
@@ -37,6 +37,8 @@ export class Game {
 
 
 
+
+
     createWorld(){
 
 
@@ -66,6 +68,10 @@ export class Game {
             5
 
         );
+
+
+
+        light.castShadow = true;
 
 
 
@@ -111,7 +117,7 @@ export class Game {
 
 
 
-        // SUELO
+        // SUELO GRIS
 
         const floor =
 
@@ -134,6 +140,7 @@ export class Game {
             })
 
         );
+
 
 
 
@@ -161,7 +168,7 @@ export class Game {
 
 
 
-        // OBJETO DE PRUEBA
+        // CUBO DE PRUEBA
 
         const cube =
 
@@ -193,6 +200,10 @@ export class Game {
 
 
 
+        cube.castShadow = true;
+
+
+
         this.engine.scene.add(
 
             cube
@@ -207,30 +218,22 @@ export class Game {
 
 
         console.log(
-
             "🌑 Fondo 3D"
-
         );
 
 
         console.log(
-
             "⬜ Suelo gris"
-
         );
 
 
         console.log(
-
             "💡 Iluminación"
-
         );
 
 
         console.log(
-
             "📷 Cámara funcionando"
-
         );
 
 
@@ -257,13 +260,12 @@ export class Game {
 
 
 
+
         this.engine.render();
 
 
 
     }
-
-
 
 
 

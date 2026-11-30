@@ -1,47 +1,36 @@
-import * as THREE from "three";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
 
 import { CONFIG } from "./config.js";
-
 
 
 export class Engine {
 
 
-
     constructor(){
 
 
-
-        // ESCENA
+        // ESCENA 3D
 
         this.scene = new THREE.Scene();
 
 
-
         this.scene.background =
-
         new THREE.Color(
-
             0x111111
-
         );
 
 
 
 
 
-
-
-        // CAMARA
+        // CÁMARA
 
         this.camera =
-
         new THREE.PerspectiveCamera(
 
             75,
 
             window.innerWidth /
-
             window.innerHeight,
 
             0.1,
@@ -68,17 +57,17 @@ export class Engine {
 
 
 
-        // RENDER
+        // RENDERIZADOR
 
         this.renderer =
-
         new THREE.WebGLRenderer({
 
             antialias:
-
             CONFIG.graphics.antialias
 
         });
+
+
 
 
 
@@ -95,9 +84,7 @@ export class Engine {
 
 
         this.renderer.shadowMap.enabled =
-
         CONFIG.graphics.shadows;
-
 
 
 
@@ -131,6 +118,7 @@ export class Engine {
 
 
     }
+
 
 
 
@@ -175,6 +163,8 @@ export class Engine {
 
 
 
+
+
     render(){
 
 
@@ -190,7 +180,6 @@ export class Engine {
 
 
     }
-
 
 
 
