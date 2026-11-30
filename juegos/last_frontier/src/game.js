@@ -1,20 +1,17 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
-
+import { Player } from "./player.js";
 
 
 export class Game {
 
 
-
     constructor(engine){
-
 
         this.engine = engine;
 
+        this.player = null;
 
     }
-
-
 
 
 
@@ -22,16 +19,11 @@ export class Game {
 
     start(){
 
-
         this.createWorld();
-
 
         this.loop();
 
-
     }
-
-
 
 
 
@@ -42,44 +34,41 @@ export class Game {
     createWorld(){
 
 
+        const scene = this.engine.scene;
 
 
 
-        // LUZ PRINCIPAL
 
-        const light =
 
-        new THREE.DirectionalLight(
+        // =========================
+        // ILUMINACIÓN
+        // =========================
+
+
+        const sun = new THREE.DirectionalLight(
 
             0xffffff,
 
-            3
+            2.5
 
         );
 
 
-
-        light.position.set(
-
-            5,
+        sun.position.set(
 
             10,
 
-            5
+            15,
+
+            10
 
         );
 
 
-
-        light.castShadow = true;
-
+        sun.castShadow = true;
 
 
-        this.engine.scene.add(
-
-            light
-
-        );
+        scene.add(sun);
 
 
 
@@ -87,27 +76,16 @@ export class Game {
 
 
 
-
-
-        // LUZ AMBIENTE
-
-        const ambient =
-
-        new THREE.AmbientLight(
+        const ambient = new THREE.AmbientLight(
 
             0xffffff,
 
-            0.5
+            0.6
 
         );
 
 
-
-        this.engine.scene.add(
-
-            ambient
-
-        );
+        scene.add(ambient);
 
 
 
@@ -117,25 +95,28 @@ export class Game {
 
 
 
-        // SUELO GRIS
+        // =========================
+        // TERRENO
+        // =========================
 
-        const floor =
 
-        new THREE.Mesh(
+        const ground = new THREE.Mesh(
 
             new THREE.PlaneGeometry(
 
-                50,
+                100,
 
-                50
+                100,
+
+                10,
+
+                10
 
             ),
 
-
-
             new THREE.MeshStandardMaterial({
 
-                color:0x444444
+                color:0x4b5320
 
             })
 
@@ -143,22 +124,13 @@ export class Game {
 
 
 
-
-        floor.rotation.x =
-
-        -Math.PI / 2;
+        ground.rotation.x = -Math.PI / 2;
 
 
-
-        floor.receiveShadow = true;
-
+        ground.receiveShadow = true;
 
 
-        this.engine.scene.add(
-
-            floor
-
-        );
+        scene.add(ground);
 
 
 
@@ -168,11 +140,190 @@ export class Game {
 
 
 
-        // CUBO DE PRUEBA
+        // =========================
+        // ÁRBOLES
+        // =========================
 
-        const cube =
 
-        new THREE.Mesh(
+        const createTree = (x,z)=>{
+
+
+            const trunk = new THREE.Mesh(
+
+                new THREE.CylinderGeometry(
+
+                    0.25,
+
+                    0.35,
+
+                    2
+
+                ),
+
+                new THREE.MeshStandardMaterial({
+
+                    color:0x5b3a1a
+
+                })
+
+            );
+
+
+            trunk.position.set(
+
+                x,
+
+                1,
+
+                z
+
+            );
+
+
+            trunk.castShadow = true;
+
+
+            scene.add(trunk);
+
+
+
+
+
+
+
+            const leaves = new THREE.Mesh(
+
+                new THREE.SphereGeometry(
+
+                    1.2,
+
+                    16,
+
+                    16
+
+                ),
+
+                new THREE.MeshStandardMaterial({
+
+                    color:0x228b22
+
+                })
+
+            );
+
+
+
+            leaves.position.set(
+
+                x,
+
+                2.5,
+
+                z
+
+            );
+
+
+            leaves.castShadow = true;
+
+
+            scene.add(leaves);
+
+
+        };
+
+
+
+
+
+
+
+        createTree(-5,-5);
+        createTree(0,-8);
+        createTree(5,-6);
+        createTree(-8,4);
+        createTree(7,5);
+        createTree(-12,-2);
+        createTree(10,-10);
+
+
+
+
+
+
+
+
+
+        // =========================
+        // ROCAS
+        // =========================
+
+
+        const createRock = (x,z)=>{
+
+
+            const rock = new THREE.Mesh(
+
+                new THREE.DodecahedronGeometry(
+
+                    0.7
+
+                ),
+
+                new THREE.MeshStandardMaterial({
+
+                    color:0x777777
+
+                })
+
+            );
+
+
+
+            rock.position.set(
+
+                x,
+
+                0.5,
+
+                z
+
+            );
+
+
+            rock.castShadow = true;
+
+
+            scene.add(rock);
+
+
+        };
+
+
+
+
+
+
+        createRock(-3,2);
+        createRock(4,3);
+        createRock(1,-4);
+        createRock(8,-2);
+        createRock(-9,7);
+
+
+
+
+
+
+
+
+
+        // =========================
+        // MARCADOR INICIAL
+        // =========================
+
+
+        const marker = new THREE.Mesh(
 
             new THREE.BoxGeometry(
 
@@ -184,11 +335,9 @@ export class Game {
 
             ),
 
-
-
             new THREE.MeshStandardMaterial({
 
-                color:0x884422
+                color:0xff0000
 
             })
 
@@ -196,17 +345,41 @@ export class Game {
 
 
 
-        cube.position.y = 0.5;
+        marker.position.set(
+
+            0,
+
+            0.5,
+
+            0
+
+        );
+
+
+        marker.castShadow = true;
+
+
+        scene.add(marker);
 
 
 
-        cube.castShadow = true;
 
 
 
-        this.engine.scene.add(
 
-            cube
+
+
+        // =========================
+        // JUGADOR
+        // =========================
+
+
+        this.player = new Player(scene);
+
+
+        console.log(
+
+            "👤 Jugador creado"
 
         );
 
@@ -218,24 +391,45 @@ export class Game {
 
 
         console.log(
-            "🌑 Fondo 3D"
+
+            "🌎 Last Frontier BUILD 0.0.0.3"
+
         );
 
 
         console.log(
-            "⬜ Suelo gris"
+
+            "🌲 Árboles creados"
+
         );
 
 
         console.log(
-            "💡 Iluminación"
+
+            "🪨 Rocas creadas"
+
         );
 
 
         console.log(
+
+            "⬜ Terreno generado"
+
+        );
+
+
+        console.log(
+
+            "💡 Iluminación activa"
+
+        );
+
+
+        console.log(
+
             "📷 Cámara funcionando"
-        );
 
+        );
 
 
     }
@@ -251,7 +445,6 @@ export class Game {
     loop(){
 
 
-
         requestAnimationFrame(
 
             ()=>this.loop()
@@ -261,12 +454,26 @@ export class Game {
 
 
 
+        if(this.player){
+
+
+            this.player.update(
+
+                this.engine.camera
+
+            );
+
+
+        }
+
+
+
+
+
         this.engine.render();
 
 
-
     }
-
 
 
 }
