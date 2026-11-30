@@ -7,10 +7,31 @@ export class Player {
     constructor(scene){
 
 
+        // =========================
+        // MOVIMIENTO
+        // =========================
+
+
         this.speed = 0.15;
 
 
+        this.jumpPower = 0.35;
+
+
+        this.gravity = -0.015;
+
+
+        this.velocityY = 0;
+
+
+        this.onGround = true;
+
+
+
         this.keys = {};
+
+
+
 
 
 
@@ -20,6 +41,8 @@ export class Player {
 
 
         this.mesh = new THREE.Group();
+
+
 
 
 
@@ -54,12 +77,10 @@ export class Player {
         );
 
 
-
         body.castShadow = true;
 
 
         this.mesh.add(body);
-
 
 
 
@@ -94,7 +115,6 @@ export class Player {
         );
 
 
-
         head.position.y = 1;
 
 
@@ -102,7 +122,6 @@ export class Player {
 
 
         this.mesh.add(head);
-
 
 
 
@@ -138,10 +157,10 @@ export class Player {
 
 
 
-
         // =========================
         // CONTROLES
         // =========================
+
 
 
         window.addEventListener(
@@ -151,17 +170,36 @@ export class Player {
             (e)=>{
 
 
-                this.keys[
+                this.keys[e.key.toLowerCase()] = true;
 
-                    e.key.toLowerCase()
 
-                ] = true;
+
+                // SALTO
+
+
+                if(
+
+                    e.code === "Space" &&
+
+                    this.onGround
+
+                ){
+
+
+                    this.velocityY = this.jumpPower;
+
+
+                    this.onGround = false;
+
+
+                }
+
 
 
             }
 
-        );
 
+        );
 
 
 
@@ -176,14 +214,11 @@ export class Player {
             (e)=>{
 
 
-                this.keys[
-
-                    e.key.toLowerCase()
-
-                ] = false;
+                this.keys[e.key.toLowerCase()] = false;
 
 
             }
+
 
         );
 
@@ -206,8 +241,9 @@ export class Player {
 
 
         // =========================
-        // MOVIMIENTO
+        // MOVIMIENTO HORIZONTAL
         // =========================
+
 
 
         if(this.keys["w"]){
@@ -253,6 +289,49 @@ export class Player {
 
 
         }
+
+
+
+
+
+
+
+
+
+        // =========================
+        // GRAVEDAD
+        // =========================
+
+
+        this.velocityY += this.gravity;
+
+
+
+        this.mesh.position.y += this.velocityY;
+
+
+
+
+
+
+
+        // SUELO
+
+
+        if(this.mesh.position.y <= 1){
+
+
+            this.mesh.position.y = 1;
+
+
+            this.velocityY = 0;
+
+
+            this.onGround = true;
+
+
+        }
+
 
 
 
