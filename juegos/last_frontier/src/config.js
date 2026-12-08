@@ -1,21 +1,15 @@
 export const CONFIG = {
 
+    playerSpeed: 5,
 
-    gameName: "Last Frontier",
+    zombieSpeed: 2,
 
+    zombieDetectionDistance: 15,
 
-    version: "0.0.0.1",
+    zombieAttackDistance: 2,
 
+    zombieDamage: 10,
 
-
-    graphics: {
-
-        antialias: true,
-
-        shadows: true
-
-    }
-
-
+    playerLife: 100
 
 };
