@@ -1,48 +1,28 @@
-/* =====================================
-   PROJECT INFINITY
-   STYLE.CSS COMPLETO
-   BUILD WEB 0.2.0
-===================================== */
-
-
-/* RESET */
-
 *{
-
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Segoe UI',Arial,sans-serif;
-
-}
-
-
-html{
-
-    scroll-behavior:smooth;
-
+    font-family:'Segoe UI',sans-serif;
 }
 
 
 body{
 
     background:#050505;
+
     color:white;
 
 }
 
 
 
-/* =====================================
-   HEADER
-===================================== */
+/* BARRA SUPERIOR */
 
+.barra{
 
-.header{
+    height:70px;
 
-    height:85px;
-
-    background:rgba(5,5,5,.95);
+    background:rgba(0,0,0,.85);
 
     display:flex;
 
@@ -50,91 +30,55 @@ body{
 
     align-items:center;
 
-    padding:0 40px;
+    padding:0 35px;
 
-    border-bottom:2px solid #222;
-
-    position:sticky;
-
-    top:0;
-
-    z-index:1000;
+    border-bottom:1px solid #333;
 
 }
 
 
 
-.logo-container{
+.marca{
 
     display:flex;
 
     align-items:center;
 
-    gap:15px;
+    gap:12px;
 
-}
-
-
-
-.logo{
-
-    width:60px;
-
-    height:60px;
-
-    object-fit:contain;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-}
-
-
-
-.logo:hover{
-
-    transform:scale(1.15);
-
-    filter:drop-shadow(0 0 20px #00ffff);
-
-}
-
-
-
-.header h1{
-
-    font-size:26px;
-
-}
-
-
-
-.menu{
-
-    display:flex;
-
-    gap:25px;
-
-}
-
-
-
-.menu a{
-
-    color:#aaa;
-
-    text-decoration:none;
+    font-size:20px;
 
     font-weight:bold;
 
-    transition:.3s;
+}
+
+
+
+.logo-mini{
+
+    width:40px;
+
+    height:40px;
+
+    object-fit:contain;
 
 }
 
 
 
-.menu a:hover{
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    margin-left:20px;
+
+}
+
+
+
+nav a:hover{
 
     color:#00ffff;
 
@@ -144,18 +88,13 @@ body{
 
 
 
-/* =====================================
-   HERO
-===================================== */
+/* PORTADA DEL JUEGO */
 
 
-.hero{
+.portada-juego{
 
 
-    min-height:700px;
-
-
-    position:relative;
+    min-height:650px;
 
 
     display:flex;
@@ -170,30 +109,24 @@ body{
     text-align:center;
 
 
-    overflow:hidden;
-
-
 
     background:
 
 
-
     linear-gradient(
 
-    rgba(0,0,0,.55),
+    rgba(0,0,0,.65),
 
-    rgba(0,0,0,.9)
+    rgba(0,0,0,.85)
 
     ),
 
 
-
-    url("../assets/img/fondo_project_infinity.png");
+    url("../imagenes/fondo.png");
 
 
 
     background-size:cover;
-
 
     background-position:center;
 
@@ -204,11 +137,9 @@ body{
 
 
 
-.hero-content{
+.contenido-juego{
 
-
-    z-index:10;
-
+    max-width:850px;
 
 }
 
@@ -216,13 +147,16 @@ body{
 
 
 
-.hero-content h2{
+.logo-juego{
 
 
-    font-size:50px;
+    width:300px;
 
 
-    text-shadow:0 0 20px #00ffff;
+    max-height:200px;
+
+
+    object-fit:contain;
 
 
     margin-bottom:20px;
@@ -233,18 +167,38 @@ body{
 
 
 
+.contenido-juego h1{
 
-.hero-content p{
+
+    font-size:60px;
 
 
-    font-size:20px;
+    color:#00ffff;
 
+
+    text-shadow:0 0 25px #00ffff;
+
+
+}
+
+
+
+
+.contenido-juego h2{
+
+    margin:20px 0;
+
+    color:#00ffcc;
+
+}
+
+
+
+.contenido-juego p{
 
     color:#ccc;
 
-
-    margin-bottom:30px;
-
+    font-size:18px;
 
 }
 
@@ -252,476 +206,50 @@ body{
 
 
 
+.estado{
 
-/* =====================================
-   BOTONES
-===================================== */
 
+    display:inline-block;
 
-.boton-principal{
 
+    margin:25px;
 
-    background:#00ffcc;
 
+    padding:12px 25px;
 
-    color:#000;
 
-
-    padding:15px 45px;
-
-
-    border:none;
-
-
-    border-radius:30px;
-
-
-    font-weight:bold;
-
-
-    cursor:pointer;
-
-
-    transition:.3s;
-
-
-}
-
-
-
-
-.boton-principal:hover{
-
-
-    transform:scale(1.08);
-
-
-    box-shadow:0 0 30px #00ffff;
-
-
-}
-
-
-
-
-
-
-
-/* =====================================
-   TORRES
-===================================== */
-
-
-.torres{
-
-
-    position:absolute;
-
-
-    bottom:0;
-
-
-    left:50%;
-
-
-    transform:translateX(-50%);
-
-
-    display:flex;
-
-
-    align-items:flex-end;
-
-
-    gap:40px;
-
-
-}
-
-
-
-
-
-.torre{
-
-
-    width:150px;
-
-
-    height:320px;
-
-
-    background:
-
-
-    linear-gradient(
-
-    90deg,
-
-    #020202,
-
-    #202020,
-
-    #020202
-
-    );
-
-
-    border:2px solid #333;
-
-
-    padding:20px;
-
-
-    display:flex;
-
-
-    flex-direction:column;
-
-
-    justify-content:space-around;
-
-
-    transition:.4s;
-
-
-}
-
-
-
-
-
-.torre.grande{
-
-
-    width:190px;
-
-
-    height:480px;
-
-
-}
-
-
-
-
-
-.torre.pequeña{
-
-
-    height:280px;
-
-
-}
-
-
-
-
-
-.torre div{
-
-
-    height:18px;
-
-
-    background:#111;
-
-
-    transition:.4s;
-
-
-}
-
-
-
-
-.torre:hover{
-
-
-    border-color:#00ffff;
-
-
-    box-shadow:
-
-
-    0 0 30px #00ffff;
-
-
-}
-
-
-
-
-.torre:hover div{
-
-
-    background:#00ffff;
-
-
-    box-shadow:
-
-
-    0 0 15px #00ffff;
-
-
-}
-
-
-
-
-
-
-
-/* =====================================
-   SECCIONES
-===================================== */
-
-
-.seccion{
-
-
-    max-width:1200px;
-
-
-    margin:auto;
-
-
-    padding:60px 40px;
-
-
-}
-
-
-
-
-.seccion h2{
-
-
-    text-align:center;
-
-
-    font-size:35px;
-
-
-    margin-bottom:35px;
-
-
-}
-
-
-
-
-
-
-
-/* =====================================
-   JUEGOS
-===================================== */
-
-
-.contenedor-juegos{
-
-
-    display:grid;
-
-
-    grid-template-columns:
-
-
-    repeat(auto-fit,minmax(300px,1fr));
-
-
-    gap:30px;
-
-
-}
-
-
-
-
-
-.juego{
-
-
-    background:
-
-
-    linear-gradient(
-
-    145deg,
-
-    #151515,
-
-    #050505
-
-    );
-
-
-    border:1px solid #222;
-
-
-    border-radius:20px;
-
-
-    padding:30px;
-
-
-    overflow:hidden;
-
-
-    transition:.4s;
-
-
-    animation:aparecer .6s;
-
-
-}
-
-
-
-
-
-.juego:hover{
-
-
-    transform:translateY(-10px);
-
-
-    border-color:#00ffff;
-
-
-    box-shadow:
-
-
-    0 0 30px rgba(0,255,255,.5);
-
-
-}
-
-
-
-
-
-
-.imagen-juego{
-
-
-    height:180px;
-
-
-    background:
-
-
-    linear-gradient(
-
-    135deg,
-
-    #111,
-
-    #222
-
-    );
-
-
-    border-radius:15px;
-
-
-    display:flex;
-
-
-    justify-content:center;
-
-
-    align-items:center;
-
-
-    font-size:70px;
-
-
-    margin-bottom:20px;
-
-
-    border:1px solid #333;
-
-
-    transition:.4s;
-
-
-}
-
-
-
-
-
-.juego:hover .imagen-juego{
-
-
-    transform:scale(1.05);
-
-
-    box-shadow:
-
-
-    0 0 25px #00ffff;
-
-
-}
-
-
-
-
-
-
-.juego h3{
-
-
-    font-size:28px;
-
-
-    margin-bottom:15px;
-
-
-}
-
-
-
-
-
-.juego p{
-
-
-    color:#bbb;
-
-
-    margin-bottom:10px;
-
-
-}
-
-
-
-
-
-
-.juego button{
-
-
-    width:100%;
-
-
-    margin-top:20px;
-
-
-    padding:12px;
+    border:1px solid #00ff66;
 
 
     border-radius:25px;
 
 
-    background:none;
+    color:#00ff66;
+
+
+}
+
+
+
+
+
+
+button{
+
+
+    padding:14px 35px;
+
+
+    margin:10px;
+
+
+    border-radius:25px;
 
 
     border:2px solid #00ffff;
+
+
+    background:transparent;
 
 
     color:#00ffff;
@@ -733,24 +261,17 @@ body{
     font-weight:bold;
 
 
-    transition:.3s;
-
-
 }
 
 
 
-
-.juego button:hover{
+button:hover{
 
 
     background:#00ffff;
 
 
-    color:#000;
-
-
-    box-shadow:0 0 20px #00ffff;
+    color:black;
 
 
 }
@@ -760,39 +281,28 @@ body{
 
 
 
+/* INFORMACION */
 
 
-/* =====================================
-   ESTADOS
-===================================== */
+.informacion-juego{
 
 
-.estado{
+    padding:50px;
 
 
-    display:inline-block;
-
-
-    padding:6px 15px;
-
-
-    border-radius:20px;
-
-
-    margin:10px 0;
+    background:#101010;
 
 
 }
 
 
 
-.desarrollo{
+.informacion-juego h2{
 
 
-    color:#00ff66;
+    text-align:center;
 
-
-    border:1px solid #00ff66;
+    margin-bottom:35px;
 
 
 }
@@ -800,13 +310,18 @@ body{
 
 
 
-.beta{
+.contenedor-info{
 
 
-    color:#ffd000;
+    display:grid;
 
 
-    border:1px solid #ffd000;
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(250px,1fr));
+
+
+    gap:25px;
 
 
 }
@@ -814,40 +329,29 @@ body{
 
 
 
+.tarjeta-info{
 
 
-
-/* =====================================
-   PANEL
-===================================== */
+    background:#181818;
 
 
-.panel{
-
-
-    background:#111;
-
-
-    border:1px solid #222;
+    border:1px solid #333;
 
 
     border-radius:15px;
 
 
-    padding:30px;
+    padding:25px;
 
 
 }
 
 
 
-.panel p{
+.tarjeta-info:hover{
 
 
-    color:#ccc;
-
-
-    margin:12px;
+    border-color:#00ffff;
 
 
 }
@@ -855,112 +359,21 @@ body{
 
 
 
-
-
-
-/* =====================================
-   FOOTER
-===================================== */
 
 
 footer{
 
 
-    background:#020202;
-
-
-    padding:30px;
+    background:#000;
 
 
     text-align:center;
 
 
+    padding:25px;
+
+
     color:#777;
-
-
-}
-
-
-
-
-
-
-/* ANIMACION */
-
-
-@keyframes aparecer{
-
-
-from{
-
-
-    opacity:0;
-
-
-    transform:translateY(30px);
-
-
-}
-
-
-
-to{
-
-
-    opacity:1;
-
-
-    transform:translateY(0);
-
-
-}
-
-
-}
-
-
-
-
-
-
-/* MOVIL */
-
-
-@media(max-width:800px){
-
-
-.header{
-
-
-    flex-direction:column;
-
-
-    height:auto;
-
-
-    padding:20px;
-
-
-}
-
-
-
-.menu{
-
-
-    flex-wrap:wrap;
-
-
-}
-
-
-.hero-content h2{
-
-
-    font-size:35px;
-
-
-}
 
 
 }

@@ -1,7 +1,7 @@
 # ==========================================
 # STREAMBOX
-# BUILD 2.3.5.0
-# CONTROL CENTER + SMART CART
+# BUILD 2.5.2.4
+# UI + CHECKOUT + TICKET CONNECTOR
 # ==========================================
 
 import customtkinter as ctk
@@ -13,8 +13,7 @@ from config import (
     ANCHO_VENTANA,
     ALTO_VENTANA,
     COLOR_PRINCIPAL,
-    COLOR_CIAN,
-    COLOR_TEXTO
+    COLOR_CIAN
 )
 
 
@@ -22,12 +21,11 @@ from fondo import colocar_fondo
 from menu import MenuLateral
 from catalogo import CatalogoStreamBox
 from smart_cart import SmartCart
+from detalle import DetalleContenido
+from pago import PagoStreamBox
+from ticket import TicketStreamBox
 
 
-
-# ==========================================
-# INTERFAZ PRINCIPAL
-# ==========================================
 
 class InterfazStreamBox(ctk.CTk):
 
@@ -36,15 +34,20 @@ class InterfazStreamBox(ctk.CTk):
 
         super().__init__()
 
+
+        self.carrito = []
+
+
         self.configurar_ventana()
 
 
 
     # ======================================
-    # CONFIGURACION
+    # VENTANA
     # ======================================
 
     def configurar_ventana(self):
+
 
         self.title(
             f"{NOMBRE_APP} - BUILD {BUILD}"
@@ -63,7 +66,7 @@ class InterfazStreamBox(ctk.CTk):
 
 
     # ======================================
-    # LABEL PARA ANIMACION
+    # LABEL PARA ANIMACIONES
     # ======================================
 
     def crear_label(
@@ -72,6 +75,7 @@ class InterfazStreamBox(ctk.CTk):
             tamaño,
             color
     ):
+
 
         return ctk.CTkLabel(
             self,
@@ -87,7 +91,7 @@ class InterfazStreamBox(ctk.CTk):
 
 
     # ======================================
-    # CARGAR CENTRO CONTROL
+    # CARGAR SISTEMA
     # ======================================
 
     def cargar_centro_control(self):
@@ -110,7 +114,6 @@ class InterfazStreamBox(ctk.CTk):
         )
 
 
-
         self.contenedor = ctk.CTkFrame(
             self,
             fg_color="transparent"
@@ -119,14 +122,10 @@ class InterfazStreamBox(ctk.CTk):
 
         self.contenedor.pack(
             fill="both",
-            expand=True,
-            padx=20,
-            pady=20
+            expand=True
         )
 
 
-
-        # PANEL PRINCIPAL
 
         self.panel = ctk.CTkFrame(
             self.contenedor,
@@ -137,13 +136,10 @@ class InterfazStreamBox(ctk.CTk):
         self.panel.pack(
             side="right",
             fill="both",
-            expand=True,
-            padx=20
+            expand=True
         )
 
 
-
-        # MENU
 
         self.menu = MenuLateral(
             self.contenedor,
@@ -157,7 +153,6 @@ class InterfazStreamBox(ctk.CTk):
             side="left",
             fill="y"
         )
-
 
 
         self.mostrar_inicio()
@@ -205,21 +200,6 @@ class InterfazStreamBox(ctk.CTk):
 
 
 
-        texto = ctk.CTkLabel(
-            self.panel,
-            text="Centro de Control Futurista",
-            font=(
-                "Arial",
-                18
-            ),
-            text_color=COLOR_TEXTO
-        )
-
-
-        texto.pack()
-
-
-
     # ======================================
     # CATALOGO
     # ======================================
@@ -231,7 +211,9 @@ class InterfazStreamBox(ctk.CTk):
 
 
         catalogo = CatalogoStreamBox(
-            self.panel
+            self.panel,
+            self.agregar_carrito,
+            self.mostrar_detalle
         )
 
 
@@ -243,7 +225,35 @@ class InterfazStreamBox(ctk.CTk):
 
 
     # ======================================
-    # SMART CART
+    # DETALLE
+    # ======================================
+
+    def mostrar_detalle(
+            self,
+            contenido
+    ):
+
+
+        self.limpiar_panel()
+
+
+        detalle = DetalleContenido(
+            self.panel,
+            contenido,
+            self.mostrar_catalogo,
+            self.agregar_carrito
+        )
+
+
+        detalle.pack(
+            fill="both",
+            expand=True
+        )
+
+
+
+    # ======================================
+    # CARRITO
     # ======================================
 
     def mostrar_carrito(self):
@@ -253,11 +263,92 @@ class InterfazStreamBox(ctk.CTk):
 
 
         carrito = SmartCart(
-            self.panel
+            self.panel,
+            self.carrito,
+            self.mostrar_pago
         )
 
 
         carrito.pack(
             fill="both",
             expand=True
+        )
+
+
+
+    # ======================================
+    # CHECKOUT
+    # ======================================
+
+    def mostrar_pago(
+            self,
+            contenido
+    ):
+
+
+        self.limpiar_panel()
+
+
+        pago = PagoStreamBox(
+            self.panel,
+            contenido,
+            self.mostrar_ticket,
+            self.mostrar_carrito
+        )
+
+
+        pago.pack(
+            fill="both",
+            expand=True
+        )
+
+
+
+    # ======================================
+    # TICKET
+    # ======================================
+
+    def mostrar_ticket(
+            self,
+            contenido,
+            metodo
+    ):
+
+
+        self.limpiar_panel()
+
+
+        ticket = TicketStreamBox(
+            self.panel,
+            contenido,
+            metodo,
+            self.mostrar_inicio
+        )
+
+
+        ticket.pack(
+            fill="both",
+            expand=True
+        )
+
+
+
+    # ======================================
+    # AGREGAR AL CARRITO
+    # ======================================
+
+    def agregar_carrito(
+            self,
+            contenido
+    ):
+
+
+        self.carrito.append(
+            contenido
+        )
+
+
+        print(
+            "CARRITO:",
+            self.carrito
         )
