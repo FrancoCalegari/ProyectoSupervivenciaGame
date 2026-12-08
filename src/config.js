@@ -1,8 +1,15 @@
 export const CONFIG = {
-    playerSpeed: 0.15,
-    zombieSpeed: 0.04,
-    zombieDetectionRange: 5,
-    zombieAttackRange: 1,
-    playerHealth: 100,
-    damage: 10
+
+    playerSpeed: 5,
+
+    zombieSpeed: 2,
+
+    zombieDetectionDistance: 15,
+
+    zombieAttackDistance: 2,
+
+    zombieDamage: 10,
+
+    playerLife: 100
+
 };

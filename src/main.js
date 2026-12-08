@@ -1,8 +1,16 @@
-import {Game} from "./game.js";
+import { Game } from "./game.js";
 
 
 const scene =
 new THREE.Scene();
+
+
+
+scene.background =
+new THREE.Color(
+0x222222
+);
+
 
 
 const camera =
@@ -14,8 +22,10 @@ window.innerWidth/window.innerHeight,
 );
 
 
+
 const renderer =
 new THREE.WebGLRenderer();
+
 
 
 renderer.setSize(
@@ -24,23 +34,17 @@ window.innerHeight
 );
 
 
+
 document.body.appendChild(
 renderer.domElement
 );
 
 
 
-camera.position.set(
-0,
-5,
-8
-);
-
-
-
 const light =
-new THREE.AmbientLight(
-0xffffff
+new THREE.DirectionalLight(
+0xffffff,
+1
 );
 
 
@@ -53,13 +57,34 @@ new Game(scene);
 
 
 
-function loop(){
+let clock =
+new THREE.Clock();
 
 
-requestAnimationFrame(loop);
+
+function animate(){
 
 
-game.update();
+requestAnimationFrame(
+animate
+);
+
+
+let delta =
+clock.getDelta();
+
+
+
+game.update(delta);
+
+
+
+camera.position.x =
+game.player.mesh.position.x;
+
+
+camera.position.z =
+game.player.mesh.position.z + 10;
 
 
 camera.lookAt(
@@ -67,12 +92,16 @@ game.player.mesh.position
 );
 
 
+
 renderer.render(
 scene,
 camera
 );
 
+
+
 }
 
 
-loop();
+
+animate();

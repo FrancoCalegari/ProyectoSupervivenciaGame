@@ -1,72 +1,106 @@
-import {CONFIG} from "./config.js";
+import { CONFIG } from "./config.js";
 
 
-export class Zombie {
-
-    constructor(scene){
-
-        this.mesh = new THREE.Mesh(
-            new THREE.BoxGeometry(1,2,1),
-            new THREE.MeshBasicMaterial({
-                color:0xff0000
-            })
-        );
+export class Zombie{
 
 
-        this.mesh.position.set(5,1,5);
-
-        scene.add(this.mesh);
+constructor(scene,player){
 
 
-        this.attackCooldown = 0;
-    }
+this.player = player;
 
 
+this.mesh = new THREE.Mesh(
 
-    update(player){
+new THREE.BoxGeometry(1,2,1),
 
+new THREE.MeshStandardMaterial({
+color:0xff0000
+})
 
-        let distance =
-        this.mesh.position.distanceTo(
-            player.mesh.position
-        );
-
-
-        if(distance < CONFIG.zombieDetectionRange){
+);
 
 
-            let direction =
-            new THREE.Vector3()
-            .subVectors(
-                player.mesh.position,
-                this.mesh.position
-            )
-            .normalize();
+this.mesh.position.set(10,0,10);
 
 
-            this.mesh.position.add(
-                direction.multiplyScalar(
-                    CONFIG.zombieSpeed
-                )
-            );
+scene.add(this.mesh);
 
 
 
-            if(distance < CONFIG.zombieAttackRange){
-
-                if(this.attackCooldown <=0){
-
-                    player.takeDamage(
-                        CONFIG.damage
-                    );
-
-                    this.attackCooldown = 60;
-                }
-            }
-        }
+this.speed = CONFIG.zombieSpeed;
 
 
-        if(this.attackCooldown>0)
-            this.attackCooldown--;
-    }
+this.attackCooldown = 0;
+
+
+}
+
+
+
+update(delta){
+
+
+let distance =
+this.mesh.position.distanceTo(
+this.player.mesh.position
+);
+
+
+
+if(distance < CONFIG.zombieDetectionDistance){
+
+
+let direction =
+new THREE.Vector3()
+.subVectors(
+this.player.mesh.position,
+this.mesh.position
+)
+.normalize();
+
+
+
+this.mesh.position.x +=
+direction.x * this.speed * delta;
+
+
+this.mesh.position.z +=
+direction.z * this.speed * delta;
+
+
+
+}
+
+
+
+if(distance < CONFIG.zombieAttackDistance){
+
+
+this.attackCooldown -= delta;
+
+
+if(this.attackCooldown <=0){
+
+
+this.player.takeDamage(
+CONFIG.zombieDamage
+);
+
+
+this.attackCooldown = 1;
+
+
+}
+
+
+
+}
+
+
+
+}
+
+
+
 }

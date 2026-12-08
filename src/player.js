@@ -1,58 +1,87 @@
 import { CONFIG } from "./config.js";
 
+
 export class Player {
 
-    constructor(scene) {
-        this.health = CONFIG.playerHealth;
+
+    constructor(scene){
 
         this.mesh = new THREE.Mesh(
             new THREE.BoxGeometry(1,2,1),
-            new THREE.MeshBasicMaterial({
-                color: 0x00ff00
+            new THREE.MeshStandardMaterial({
+                color:0x00ff00
             })
         );
 
-        this.mesh.position.set(0,1,0);
+
         scene.add(this.mesh);
 
-        this.velocity = {
-            x:0,
-            z:0
-        };
+
+        this.speed = CONFIG.playerSpeed;
+
+        this.life = CONFIG.playerLife;
+
+
+        this.keys = {};
+
+        window.addEventListener(
+            "keydown",
+            e=> this.keys[e.key.toLowerCase()] = true
+        );
+
+
+        window.addEventListener(
+            "keyup",
+            e=> this.keys[e.key.toLowerCase()] = false
+        );
+
     }
 
 
-    update(keys){
 
-        this.velocity.x = 0;
-        this.velocity.z = 0;
+    update(delta){
 
 
-        if(keys["w"])
-            this.velocity.z = -CONFIG.playerSpeed;
-
-        if(keys["s"])
-            this.velocity.z = CONFIG.playerSpeed;
-
-        if(keys["a"])
-            this.velocity.x = -CONFIG.playerSpeed;
-
-        if(keys["d"])
-            this.velocity.x = CONFIG.playerSpeed;
+        let move = new THREE.Vector3();
 
 
-        this.mesh.position.x += this.velocity.x;
-        this.mesh.position.z += this.velocity.z;
+        if(this.keys["w"])
+            move.z -= 1;
+
+        if(this.keys["s"])
+            move.z += 1;
+
+        if(this.keys["a"])
+            move.x -= 1;
+
+        if(this.keys["d"])
+            move.x += 1;
+
+
+
+        move.normalize();
+
+
+        this.mesh.position.x += move.x * this.speed * delta;
+
+        this.mesh.position.z += move.z * this.speed * delta;
+
+
     }
+
 
 
     takeDamage(amount){
 
-        this.health -= amount;
 
-        if(this.health < 0)
-            this.health = 0;
+        this.life -= amount;
 
-        console.log("Vida:",this.health);
+
+        if(this.life < 0)
+            this.life = 0;
+
+
     }
+
+
 }

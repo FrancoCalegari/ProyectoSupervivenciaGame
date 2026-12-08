@@ -1,6 +1,6 @@
-import {Player} from "./player.js";
-import {Zombie} from "./zombie.js";
-import {HUD} from "./hud.js";
+import { Player } from "./player.js";
+import { Zombie } from "./zombie.js";
+import { HUD } from "./hud.js";
 
 
 export class Game{
@@ -9,53 +9,45 @@ export class Game{
 constructor(scene){
 
 
+this.scene=scene;
+
+
 this.player =
 new Player(scene);
 
 
 this.zombie =
-new Zombie(scene);
+new Zombie(scene,this.player);
 
-
-
-this.keys={};
-
-
-window.addEventListener(
-"keydown",
-(e)=>{
-this.keys[e.key.toLowerCase()]=true;
-});
-
-
-window.addEventListener(
-"keyup",
-(e)=>{
-this.keys[e.key.toLowerCase()]=false;
-});
 
 
 this.hud =
-new HUD(this.player);
+new HUD();
+
+
 
 }
 
 
 
-update(){
+update(delta){
 
 
-this.player.update(this.keys);
+this.player.update(delta);
 
-this.zombie.update(
-this.player
+
+this.zombie.update(delta);
+
+
+this.hud.update(
+this.player,
+this.zombie
 );
 
 
-this.hud.update();
-
 
 }
+
 
 
 }
