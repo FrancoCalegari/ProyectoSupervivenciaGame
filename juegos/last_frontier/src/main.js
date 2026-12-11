@@ -1,107 +1,52 @@
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
+
+import { Engine } from "./engine.js";
 import { Game } from "./game.js";
 
 
-const scene =
-new THREE.Scene();
+console.log("🚀 Iniciando Last Frontier...");
 
 
-
-scene.background =
-new THREE.Color(
-0x222222
+// Verificación de Three.js
+console.log(
+    "Three.js versión cargada:",
+    THREE.REVISION
 );
 
 
-
-const camera =
-new THREE.PerspectiveCamera(
-75,
-window.innerWidth/window.innerHeight,
-0.1,
-1000
-);
+// Crear motor
+const engine = new Engine();
 
 
-
-const renderer =
-new THREE.WebGLRenderer();
-
+// Crear juego
+const game = new Game(engine);
 
 
-renderer.setSize(
-window.innerWidth,
-window.innerHeight
-);
+// Iniciar mundo
+if (game.start) {
+    game.start();
+}
 
 
-
-document.body.appendChild(
-renderer.domElement
-);
-
-
-
-const light =
-new THREE.DirectionalLight(
-0xffffff,
-1
-);
-
-
-scene.add(light);
-
-
-
-const game =
-new Game(scene);
-
-
-
-let clock =
-new THREE.Clock();
-
-
-
+// Loop principal
 function animate(){
 
-
-requestAnimationFrame(
-animate
-);
+    requestAnimationFrame(animate);
 
 
-let delta =
-clock.getDelta();
+    if(game.update){
+        game.update();
+    }
 
 
-
-game.update(delta);
-
-
-
-camera.position.x =
-game.player.mesh.position.x;
-
-
-camera.position.z =
-game.player.mesh.position.z + 10;
-
-
-camera.lookAt(
-game.player.mesh.position
-);
-
-
-
-renderer.render(
-scene,
-camera
-);
-
-
+    if(engine.render){
+        engine.render();
+    }
 
 }
 
 
-
 animate();
+
+
+console.log("🌎 Last Frontier iniciado correctamente");

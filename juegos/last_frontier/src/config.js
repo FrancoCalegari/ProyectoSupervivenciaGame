@@ -1,6 +1,14 @@
 export const CONFIG = {
 
+
+    // JUGADOR
+
     playerSpeed: 5,
+
+    playerLife: 100,
+
+
+    // ZOMBIES
 
     zombieSpeed: 2,
 
@@ -10,6 +18,31 @@ export const CONFIG = {
 
     zombieDamage: 10,
 
-    playerLife: 100
+
+    // GRAFICOS
+
+    graphics: {
+
+        antialias: true,
+
+        shadows: true,
+
+        resolution: "high"
+
+    },
+
+
+    // MUNDO
+
+    world: {
+
+        size: 100,
+
+        trees: true,
+
+        rocks: true
+
+    }
+
 
 };

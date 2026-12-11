@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PROJECT INFINITY - Biblioteca</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+body{
+    background:#090909;
+    color:white;
+    font-family:Arial, sans-serif;
+}
+
+
+.header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+
+    background:#050505;
+    border-bottom:2px solid #550000;
+
+}
+
+
+.logo{
+
+    width:70px;
+
+}
+
+
+.menu a{
+
+    color:white;
+    text-decoration:none;
+    margin:15px;
+
+}
+
+
+
+.hero{
+
+    min-height:350px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    background:
+
+    linear-gradient(
+        rgba(0,0,0,.8),
+        rgba(0,0,0,.9)
+    ),
+
+    url("../assets/img/fondo.jpg");
+
+
+    background-size:cover;
+
+}
+
+
+.hero h2{
+
+    font-size:45px;
+
+    color:#ff2020;
+
+}
+
+
+
+.games{
+
+    padding:40px;
+
+}
+
+
+
+.game-container{
+
+    display:flex;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.game-card{
+
+
+    width:300px;
+
+    background:#151515;
+
+    border:1px solid #550000;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    box-shadow:
+    0 0 20px rgba(255,0,0,.2);
+
+
+}
+
+
+
+.game-card h3{
+
+    color:#ff4444;
+
+}
+
+
+
+.game-card button{
+
+
+    width:100%;
+
+    padding:15px;
+
+    margin-top:15px;
+
+
+    background:#8b0000;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+
+}
+
+
+
+.game-card button:hover{
+
+
+    background:red;
+
+
+}
+
+
+
+.category{
+
+
+    margin-top:40px;
+
+    padding:20px;
+
+
+}
+
+
+
+.tag{
+
+
+    display:inline-block;
+
+    background:#222;
+
+    padding:10px;
+
+    margin:5px;
+
+    border-radius:10px;
+
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<header class="header">
+
+
+<div>
+
+<img src="../assets/img/logo_project_infinity.png" class="logo">
+
+<h1>
+🌌 PROJECT INFINITY
+</h1>
+
+</div>
+
+
+
+<nav class="menu">
+
+
+<a href="../index.html">
+Inicio
+</a>
+
+
+<a href="index.html">
+Juegos
+</a>
+
+
+<a href="../plataforma.html">
+Plataforma
+</a>
+
+
+</nav>
+
+
+
+</header>
+
+
+
+
+
+<section class="hero">
+
+
+<div>
+
+
+<h2>
+🎮 Biblioteca de Juegos
+</h2>
+
+
+<p>
+Explora tus mundos dentro de Project Infinity
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<section class="games">
+
+
+<h2>
+🔥 Juegos destacados
+</h2>
+
+
+
+<div class="game-container">
+
+
+
+<!-- SUPERVIVENCIA GAME -->
+
+
+<div class="game-card">
+
+
+<h3>
+🧟 SupervivenciaGame
+</h3>
+
+
+<p>
+
+Supervivencia postapocalíptica con mundo abierto,
+zombis, supervivencia, vehículos y sistemas de vida.
+
+</p>
+
+
+
+<a href="supervivenciagame/index.html">
+
+
+<button>
+
+▶ Jugar SupervivenciaGame
+
+</button>
+
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+<!-- ZONA CERO -->
+
+
+<div class="game-card">
+
+
+<h3>
+🧟 ZonaCero
+</h3>
+
+
+<p>
+
+Proyecto independiente de supervivencia.
+
+</p>
+
+
+<a href="zonacero/index.html">
+
+
+<button>
+
+▶ Ver juego
+
+</button>
+
+
+</a>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="game-card">
+
+
+<h3>
+🚀 Próximamente
+
+</h3>
+
+
+<p>
+
+Nuevos juegos llegarán al universo infinito.
+
+</p>
+
+
+<button>
+
+Bloqueado
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<section class="category">
+
+
+<h2>
+Categorías
+</h2>
+
+
+<span class="tag">
+Acción
+</span>
+
+
+<span class="tag">
+Supervivencia
+</span>
+
+
+<span class="tag">
+Terror
+</span>
+
+
+<span class="tag">
+Mundo abierto
+</span>
+
+
+<span class="tag">
+RPG
+</span>
+
+
+<span class="tag">
+Simulación
+</span>
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+
+<p>
+
+© 2026 PROJECT INFINITY
+
+</p>
+
+
+</footer>
+
+
+
+
+</body>
+
+
+</html>
